@@ -1,0 +1,42 @@
+@model Device
+@{ ViewData["Title"] = Model.Name; }
+
+<section class="panel wide">
+    <div class="photo-large"><partial name="_DevicePhoto" model="Model" /></div>
+    <span class="grade grade-@Model.Grade">@Model.Grade</span>
+    <h1>@Model.Name</h1>
+    <p>@Model.Brand, @Model.Type</p>
+    <p class="price">@Model.Price.ToString("N0") EGP</p>
+
+    <h2>Inspection report</h2>
+    <dl class="report">
+        <dt>Battery health</dt>
+        <dd><meter min="0" max="100" value="@Model.BatteryHealth"></meter> @Model.BatteryHealth%</dd>
+        <dt>Screen</dt>
+        <dd><meter min="0" max="5" value="@Model.ScreenScore"></meter> @Model.ScreenScore of 5</dd>
+        <dt>Body</dt>
+        <dd><meter min="0" max="5" value="@Model.BodyScore"></meter> @Model.BodyScore of 5</dd>
+        <dt>Known defects</dt>
+        <dd>@(Model.Defects ?? "None found")</dd>
+    </dl>
+
+    <div class="actions">
+        <a class="btn btn-light" asp-action="Index">Back to devices</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        }
+    </div>
+
+    @if (User.IsInRole("User"))
+    {
+        if (ViewData["AlreadyRequested"] is true)
+        {
+            <p class="alert success">You requested this device. <a asp-controller="Requests" asp-action="Index">See my requests</a></p>
+        }
+        else
+        {
+            <partial name="~/Views/Requests/_RequestForm.cshtml" model="new DeviceRequest { DeviceId = Model.Id }" />
+        }
+    }
+</section>

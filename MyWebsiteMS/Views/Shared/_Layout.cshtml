@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ReCheck</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="top">
+        <nav class="wrap nav">
+            <a class="logo" asp-controller="Home" asp-action="Index">ReCheck</a>
+            <button type="button" id="menuButton" class="menu-button" aria-expanded="false">Menu</button>
+            <div id="menu" class="menu">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                    <a asp-controller="Devices" asp-action="Index">Devices</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Devices" asp-action="Create">Add device</a>
+                        <a asp-controller="Requests" asp-action="Index">Requests</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Requests" asp-action="Index">My requests</a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="link-button">Log out</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Log in</a>
+                    <a asp-controller="Account" asp-action="Register">Register</a>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        @if (TempData["Success"] != null)
+        {
+            <p class="alert success" role="status">@TempData["Success"]</p>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <p class="alert alert-error" role="alert">@TempData["Error"]</p>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="wrap footer">ReCheck. Used devices, honestly inspected.</footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

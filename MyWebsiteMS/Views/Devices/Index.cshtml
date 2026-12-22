@@ -1,0 +1,69 @@
+@model List<Device>
+@{ ViewData["Title"] = "Devices"; }
+
+<div class="page-head">
+    <h1>Inspected devices</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn" asp-action="Create">Add device</a>
+    }
+</div>
+
+<div class="filters">
+    <label>Search <input id="searchBox" type="search" placeholder="Name or brand" /></label>
+    <label>Type
+        <select id="typeFilter">
+            <option value="">All types</option>
+            <option>Mobile</option>
+            <option>Laptop</option>
+            <option>Tablet</option>
+        </select>
+    </label>
+    <label>Grade
+        <select id="gradeFilter">
+            <option value="">All grades</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+    </label>
+    <p id="resultCount" role="status"></p>
+</div>
+
+<section id="comparePanel" class="compare" hidden>
+    <h2>Compare</h2>
+    <div id="compareList" class="compare-list"></div>
+    <p id="compareHint" role="status"></p>
+</section>
+
+<div id="deviceGrid" class="grid">
+    @foreach (var device in Model)
+    {
+        <article class="card"
+                 data-id="@device.Id"
+                 data-name="@device.Name"
+                 data-brand="@device.Brand"
+                 data-type="@device.Type"
+                 data-grade="@device.Grade"
+                 data-price="@device.Price.ToString("N0") EGP"
+                 data-battery="@device.BatteryHealth"
+                 data-screen="@device.ScreenScore"
+                 data-body="@device.BodyScore">
+            <partial name="_DevicePhoto" model="device" />
+            <span class="grade grade-@device.Grade">@device.Grade</span>
+            <h3>@device.Name</h3>
+            <p>@device.Brand, @device.Type</p>
+            <p>Battery @device.BatteryHealth%</p>
+            <p class="price">@device.Price.ToString("N0") EGP</p>
+            <button type="button" class="btn btn-light compare-button">Compare</button>
+            <div class="actions">
+                <a asp-action="Details" asp-route-id="@device.Id">View report</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@device.Id">Edit</a>
+                    <a class="danger-link" asp-action="Delete" asp-route-id="@device.Id">Delete</a>
+                }
+            </div>
+        </article>
+    }
+</div>

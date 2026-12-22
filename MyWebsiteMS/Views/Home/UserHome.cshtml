@@ -1,0 +1,30 @@
+@model List<Device>
+@{ ViewData["Title"] = "Home"; }
+
+<section class="hero">
+    <div>
+        <h1>Hello, @ViewData["FullName"]</h1>
+        <p>Every device here was inspected. Check the grade before you check the price.</p>
+        <a class="btn" asp-controller="Devices" asp-action="Index">Browse @Model.Count devices</a>
+    </div>
+    <ul class="grade-guide">
+        <li><span class="grade grade-A">A</span> Battery 85% or more, screen and body at least 4 of 5</li>
+        <li><span class="grade grade-B">B</span> Battery 70% or more, screen and body at least 3 of 5</li>
+        <li><span class="grade grade-C">C</span> Works, with clear signs of use</li>
+    </ul>
+</section>
+
+<h2>Latest arrivals</h2>
+<div class="grid">
+    @foreach (var device in Model.Take(3))
+    {
+        <article class="card">
+            <partial name="~/Views/Devices/_DevicePhoto.cshtml" model="device" />
+            <span class="grade grade-@device.Grade">@device.Grade</span>
+            <h3>@device.Name</h3>
+            <p>@device.Brand, @device.Type</p>
+            <p class="price">@device.Price.ToString("N0") EGP</p>
+            <a asp-controller="Devices" asp-action="Details" asp-route-id="@device.Id">View report</a>
+        </article>
+    }
+</div>

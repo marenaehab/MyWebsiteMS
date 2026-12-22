@@ -1,0 +1,61 @@
+@model List<DeviceRequest>
+@{
+    bool isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isAdmin ? "Requests" : "My requests";
+}
+
+<div class="page-head">
+    <h1>@ViewData["Title"]</h1>
+    <a class="btn btn-light" asp-controller="Devices" asp-action="Index">Back to devices</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>@(isAdmin ? "No requests yet." : "You have not requested any device yet. Open a device report and press Request this device.")</p>
+}
+else
+{
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Price</th>
+                    @if (isAdmin)
+                    {
+                        <th>Customer</th>
+                    }
+                    <th>Mobile</th>
+                    <th>Date</th>
+                    @if (isAdmin)
+                    {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        <td><a asp-controller="Devices" asp-action="Details" asp-route-id="@request.DeviceId">@request.Device?.Name</a></td>
+                        <td>@request.Device?.Price.ToString("N0") EGP</td>
+                        @if (isAdmin)
+                        {
+                            <td>@request.User?.FullName<br /><small>@request.User?.Email</small></td>
+                        }
+                        <td>@request.Phone</td>
+                        <td>@request.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        @if (isAdmin)
+                        {
+                            <td>
+                                <form asp-action="Delete" asp-route-id="@request.Id" method="post">
+                                    <button type="submit" class="btn btn-light">Done, remove</button>
+                                </form>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

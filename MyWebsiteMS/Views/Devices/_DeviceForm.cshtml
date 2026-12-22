@@ -1,0 +1,49 @@
+@model Device
+
+<div asp-validation-summary="ModelOnly" class="error"></div>
+
+<label asp-for="Name"></label>
+<input asp-for="Name" />
+<span asp-validation-for="Name" class="error"></span>
+
+<label asp-for="Brand"></label>
+<input asp-for="Brand" />
+<span asp-validation-for="Brand" class="error"></span>
+
+<label asp-for="Type"></label>
+<select asp-for="Type">
+    <option value="">Choose a type</option>
+    <option>Mobile</option>
+    <option>Laptop</option>
+    <option>Tablet</option>
+</select>
+<span asp-validation-for="Type" class="error"></span>
+
+<label asp-for="Price"></label>
+<input asp-for="Price" inputmode="decimal" />
+<span asp-validation-for="Price" class="error"></span>
+
+<label asp-for="BatteryHealth"></label>
+<input asp-for="BatteryHealth" />
+<span asp-validation-for="BatteryHealth" class="error"></span>
+
+<label asp-for="ScreenScore"></label>
+<input asp-for="ScreenScore" />
+<span asp-validation-for="ScreenScore" class="error"></span>
+
+<label asp-for="BodyScore"></label>
+<input asp-for="BodyScore" />
+<span asp-validation-for="BodyScore" class="error"></span>
+
+<label asp-for="Defects"></label>
+<textarea asp-for="Defects" rows="3"></textarea>
+<span asp-validation-for="Defects" class="error"></span>
+
+<label for="photo">Device photo (optional)</label>
+@* Shows the current photo on Edit. JavaScript swaps it for the new one before saving. *@
+<img id="photoPreview" class="photo-preview" src="@Model?.ImagePath" alt="Device photo" hidden="@(Model?.ImagePath == null)" />
+<input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp" />
+<small>JPG, PNG or WEBP, up to 2 MB.@(Model?.ImagePath != null ? " Leave it empty to keep the current photo." : "")</small>
+@Html.ValidationMessage("photo", new { @class = "error" })
+
+<p>Grade: <span id="gradePreview" class="grade">?</span></p>

@@ -1,0 +1,11 @@
+@model Device
+@{ ViewData["Title"] = "Add device"; }
+
+<section class="panel">
+    <h1>Add device</h1>
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="form" data-validate>
+        <partial name="_DeviceForm" />
+        <button type="submit" class="btn">Save device</button>
+        <a asp-action="Index">Cancel</a>
+    </form>
+</section>

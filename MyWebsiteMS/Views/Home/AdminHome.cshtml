@@ -1,0 +1,38 @@
+@model List<Device>
+@{ ViewData["Title"] = "Admin home"; }
+
+<section class="hero">
+    <div>
+        <h1>Welcome back, @ViewData["FullName"]</h1>
+        <p>You manage the store. Here is what is on the shelf today.</p>
+        <a class="btn" asp-controller="Devices" asp-action="Create">Add device</a>
+        <a class="btn btn-light" asp-controller="Devices" asp-action="Index">Manage devices</a>
+    </div>
+    <dl class="stats">
+        <div><dt>Devices</dt><dd>@Model.Count</dd></div>
+        <div><dt>Grade A</dt><dd>@Model.Count(d => d.Grade == "A")</dd></div>
+        <div><dt>Grade C</dt><dd>@Model.Count(d => d.Grade == "C")</dd></div>
+        <div><dt>Stock value (EGP)</dt><dd>@Model.Sum(d => d.Price).ToString("N0")</dd></div>
+    </dl>
+</section>
+
+<h2>Last added</h2>
+<div class="table-scroll">
+    <table>
+        <thead><tr><th>Device</th><th>Grade</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody>
+            @foreach (var device in Model.Take(5))
+            {
+                <tr>
+                    <td>@device.Name</td>
+                    <td><span class="grade grade-@device.Grade">@device.Grade</span></td>
+                    <td>@device.Price.ToString("N0") EGP</td>
+                    <td>
+                        <a asp-controller="Devices" asp-action="Edit" asp-route-id="@device.Id">Edit</a>
+                        <a class="danger-link" asp-controller="Devices" asp-action="Delete" asp-route-id="@device.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

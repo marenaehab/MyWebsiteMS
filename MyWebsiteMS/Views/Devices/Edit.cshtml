@@ -1,0 +1,12 @@
+@model Device
+@{ ViewData["Title"] = "Edit device"; }
+
+<section class="panel">
+    <h1>Edit device</h1>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="form" data-validate>
+        <input type="hidden" asp-for="Id" />
+        <partial name="_DeviceForm" />
+        <button type="submit" class="btn">Save changes</button>
+        <a asp-action="Index">Cancel</a>
+    </form>
+</section>

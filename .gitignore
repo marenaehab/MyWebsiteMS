@@ -1,0 +1,11 @@
+# Files Visual Studio and dotnet make by themselves. They are rebuilt on every computer.
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.log
+
+# Never upload secrets. (User Secrets are outside this folder anyway.)
+secrets.json
+appsettings.*.local.json

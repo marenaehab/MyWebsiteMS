@@ -1,0 +1,12 @@
+@model Device
+@{ ViewData["Title"] = "Delete device"; }
+
+<section class="panel">
+    <h1>Delete @Model.Name?</h1>
+    <p>@Model.Brand, @Model.Type, @Model.Price.ToString("N0") EGP</p>
+    <p>This removes the device from the database. You cannot undo it.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+        <button type="submit" class="btn btn-danger">Delete device</button>
+        <a class="btn btn-light" asp-action="Index">Keep it</a>
+    </form>
+</section>

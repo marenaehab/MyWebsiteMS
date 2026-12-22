@@ -1,0 +1,13 @@
+@model DeviceRequest
+
+@* Shown on the device report, for Users only *@
+<h2>Want this device?</h2>
+<form asp-controller="Requests" asp-action="Create" method="post" class="form" data-validate>
+    <input type="hidden" asp-for="DeviceId" />
+
+    <label asp-for="Phone"></label>
+    <input asp-for="Phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" />
+    <span asp-validation-for="Phone" class="error"></span>
+
+    <button type="submit" class="btn">Request this device</button>
+</form>

@@ -1,0 +1,11 @@
+@model Device
+
+@* The device photo, or a plain box when the Admin has not added one yet *@
+@if (Model.ImagePath != null)
+{
+    <img class="device-photo" src="@Model.ImagePath" alt="Photo of @Model.Name" />
+}
+else
+{
+    <div class="device-photo no-photo">No photo yet</div>
+}
